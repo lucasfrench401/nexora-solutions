@@ -138,30 +138,14 @@ const team = [
 
 
 // Casey finished the home route before the staffing "realignment."
-app.get("/", (req, res) => {
-  res.send(`
-    <link rel="stylesheet" href="/css/styles.css">
-
-    <h1>Welcome to Nexora Solutions</h1>
-
-    <h2>Innovating Tomorrow. Today.</h2>
-
-    <p>
-      Nexora Solutions delivers forward-thinking technology
-      solutions for organizations preparing for whatever
-      management has decided the future looks like this week.
-      </p>
-
-      <h2>What we do</h2>
-
-      <ul>
-        <li>Digital transformation</li>
-        <li>AI-powered innovation</li>
-        <li>Strategic optimization</li>
-        <li>Cross-functional synergy</li>
-      </ul>
-  `);
+app.get(["/", "/home"], (req, res) => {
+  res.render("home", {
+    pageTitle: "Welcome to Nexora Solutions",
+    companyMessage: "Empowering innovation through strategic synergy.",
+    activePage: "home"
+  });
 });
+
 
 app.get("/api/team", (req, res) => {
   res.json(team);
